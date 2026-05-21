@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katalog — Polské zboží</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c1: #6c3aff;
+  --c2: #ff6b6b;
+  --c3: #ffd93d;
+  --c4: #4ecdc4;
+  --grad: linear-gradient(135deg, #6c3aff 0%, #c56cff 50%, #ff6b6b 100%);
+  --grad2: linear-gradient(135deg, #4ecdc4, #44b8d8);
+  --dark: #0d0d14;
+  --dark2: #13131f;
+  --dark3: #1a1a2e;
+  --card-bg: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.08);
+  --text: #f0eeff;
+  --muted: rgba(240,238,255,0.5);
+  --font: 'Outfit', sans-serif;
+  --serif: 'DM Serif Display', serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% -10%, rgba(108,58,255,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 110%, rgba(255,107,107,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(78,205,196,0.06) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* TOPBAR */
+.topbar {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(13,13,20,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex; align-items: center; gap: 12px;
+}
+.logo-icon {
+  width: 38px; height: 38px;
+  background: var(--grad);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 16px rgba(108,58,255,0.4);
+}
+.logo-text {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.logo-sub { font-size: 0.72rem; color: var(--muted); margin-top: -2px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.topbar-right { display: flex; gap: 10px; align-items: center; }
+
+.admin-pill {
+  background: linear-gradient(135deg, rgba(255,211,61,0.2), rgba(255,107,107,0.15));
+  border: 1px solid rgba(255,211,61,0.3);
+  color: var(--c3);
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
+}
+
+/* BUTTONS */
+.btn {
+  padding: 8px 20px; border-radius: 10px; border: none;
+  cursor: pointer; font-family: var(--font); font-size: 0.88rem;
+  font-weight: 600; transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.btn-grad {
+  background: var(--grad); color: #fff;
+  box-shadow: 0 4px 20px rgba(108,58,255,0.35);
+}
+.btn-grad:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(108,58,255,0.5); }
+.btn-glass {
+  background: var(--card-bg); color: var(--muted);
+  border: 1px solid var(--border); backdrop-filter: blur(10px);
+}
+.btn-glass:hover { border-color: rgba(108,58,255,0.4); color: var(--text); }
+.btn-danger { background: rgba(255,107,107,0.15); color: var(--c2); border: 1px solid rgba(255,107,107,0.25); }
+.btn-danger:hover { background: rgba(255,107,107,0.25); }
+.btn-success { background: rgba(78,205,196,0.15); color: var(--c4); border: 1px solid rgba(78,205,196,0.25); }
+.btn-success:hover { background: rgba(78,205,196,0.25); }
+.btn-sm { padding: 6px 14px; font-size: 0.8rem; border-radius: 8px; }
+.btn-icon { padding: 6px 10px; border-radius: 8px; }
+
+/* HERO */
+.hero {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 64px 24px 40px;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(108,58,255,0.12); border: 1px solid rgba(108,58,255,0.25);
+  padding: 5px 16px; border-radius: 20px;
+  font-size: 0.78rem; font-weight: 600; color: rgba(200,180,255,0.9);
+  margin-bottom: 20px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.hero h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+.hero h2 em {
+  font-style: italic;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p { color: var(--muted); font-size: 1rem; max-width: 460px; margin: 0 auto; }
+
+/* STATS BAR */
+.stats-bar {
+  position: relative; z-index: 1;
+  display: flex; justify-content: center; gap: 0;
+  max-width: 600px; margin: 0 auto 40px;
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden; backdrop-filter: blur(10px);
+}
+.stat-item {
+  flex: 1; padding: 18px 20px; text-align: center;
+  border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-size: 1.6rem; font-weight: 800;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+
+/* FILTER BAR */
+.filter-section {
+  position: relative; z-index: 1;
+  max-width: 1400px; margin: 0 auto;
+  padding: 0 24px 24px;
+}
+.filter-bar {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 16px; padding: 16px 20px;
+  backdrop-filter: blur(10px);
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+}
+.search-wrap {
+  flex: 1; min-width: 200px; position: relative;
+}
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 1rem; pointer-events: none; opacity: 0.4; }
+.search-box {
+  width: 100%; padding: 10px 14px 10px 40px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text); font-family: var(--font); font-size: 0.9rem;
+  outline: none; transition: 0.2s;
+}
+.search-box:focus { border-color: rgba(108,58,255,0.5); background: rgba(108,58,255,0.06); }
+.search-box::placeholder { color: var(--muted); }
+
+.cats-wrap { display: flex; gap: 7px; flex-wrap: wrap; }
+.cat-btn {
+  padding: 7px 16px; border-radius: 20px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--muted);
+  cursor: pointer; font-family: var(--font); font-size: 0.82rem; font-weight: 600;
+  transition: all 0.2s; white-space: nowrap;
+}
+.cat-btn:hover { border-color: rgba(108,58,255,0.4); color: var(--text); }
+.cat-btn.active {
+  background: var(--grad); color: #fff; border-color: transparent;
+  box-shadow: 0 4px 14px rgba(108,58,255,0.35);
+}
+
+.sort-select {
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  border-radius: 10px; padding: 9px 13px; color: var(--text);
+  font-family: var(--font); font-size: 0.85rem; outline: none; cursor: pointer;
+}
+.sort-select option { background: var(--dark2); }
+
+/* GRID */
+.catalog-section {
+  position: relative; z-index: 1;
+  max-width: 1400px; margin: 0 auto;
+  padding: 0 24px 60px;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  backdrop-filter: blur(10px);
+  animation: cardIn 0.4s ease both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.product-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: rgba(108,58,255,0.35);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(108,58,255,0.15), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.card-glow {
+  position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(108,58,255,0.15), transparent 70%);
+  transition: opacity 0.3s; pointer-events: none; z-index: 0;
+}
+.product-card:hover .card-glow { opacity: 1; }
+
+.card-img-wrap {
+  height: 200px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; position: relative;
+}
+.card-img-wrap::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(13,13,20,0.4));
+  pointer-events: none;
+}
+.card-img-wrap img {
+  max-height: 100%; max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.4));
+  position: relative; z-index: 1;
+}
+.product-card:hover .card-img-wrap img { transform: scale(1.1) translateY(-4px); }
+.no-img {
+  font-size: 4rem; opacity: 0.15;
+  filter: grayscale(1);
+}
+
+.card-cat {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  background: rgba(13,13,20,0.7); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1); color: var(--muted);
+}
+
+.card-admin-btns {
+  display: none; position: absolute; top: 10px; right: 10px; z-index: 3; gap: 5px;
+}
+.admin-mode .card-admin-btns { display: flex; }
+
+.card-body { padding: 16px 18px 18px; position: relative; z-index: 1; }
+.card-name { font-size: 1rem; font-weight: 700; margin-bottom: 3px; color: var(--text); }
+.card-code { font-size: 0.76rem; color: var(--muted); margin-bottom: 10px; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; }
+.card-price {
+  font-size: 1.15rem; font-weight: 800;
+  background: var(--grad2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.card-note {
+  font-size: 0.74rem; font-weight: 700;
+  color: var(--c3); opacity: 0.85;
+}
+.card-badge-new {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  background: var(--grad); color: #fff;
+  padding: 2px 9px; border-radius: 20px;
+  font-size: 0.64rem; font-weight: 800; letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* EMPTY */
+.empty-state {
+  text-align: center; padding: 100px 20px; color: var(--muted);
+}
+.empty-state .ico { font-size: 4rem; margin-bottom: 16px; opacity: 0.3; display: block; }
+
+/* OVERLAYS */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75); z-index: 500;
+  align-items: center; justify-content: center;
+  padding: 16px; backdrop-filter: blur(4px);
+}
+.overlay.open { display: flex; }
+
+/* DETAIL MODAL */
+.detail-modal {
+  background: var(--dark2); border: 1px solid var(--border);
+  border-radius: 24px; max-width: 860px; width: 100%; max-height: 92vh;
+  display: flex; flex-direction: column;
+  animation: modalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 0 1px rgba(108,58,255,0.1);
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.94) translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+.detail-top { display: flex; flex: 1; overflow: hidden; min-height: 0; }
+.detail-img-side {
+  width: 42%; background: linear-gradient(135deg, rgba(108,58,255,0.08), rgba(255,107,107,0.05));
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px; flex-shrink: 0; position: relative; overflow: hidden;
+}
+.detail-img-side::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(108,58,255,0.1), transparent 70%);
+}
+.detail-img-side img {
+  max-width: 100%; max-height: 340px; object-fit: contain;
+  border-radius: 12px; position: relative; z-index: 1;
+  filter: drop-shadow(0 16px 40px rgba(0,0,0,0.5));
+}
+.detail-no-img { font-size: 6rem; opacity: 0.1; }
+.detail-info { flex: 1; padding: 32px 28px; overflow-y: auto; }
+.detail-cat-badge {
+  display: inline-block; margin-bottom: 14px;
+  background: rgba(108,58,255,0.15); border: 1px solid rgba(108,58,255,0.3);
+  color: rgba(180,160,255,0.9); padding: 4px 14px; border-radius: 20px;
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.detail-name {
+  font-family: var(--serif); font-size: 2rem; margin-bottom: 4px; line-height: 1.2;
+}
+.detail-code { color: var(--muted); font-size: 0.86rem; margin-bottom: 20px; }
+.detail-price-wrap { margin-bottom: 10px; }
+.detail-price {
+  font-size: 2rem; font-weight: 800;
+  background: var(--grad2);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.detail-note { font-size: 0.88rem; font-weight: 700; color: var(--c3); margin-bottom: 20px; }
+.detail-divider { height: 1px; background: var(--border); margin-bottom: 20px; }
+.detail-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.8; white-space: pre-line; }
+.detail-footer {
+  padding: 16px 24px; border-top: 1px solid var(--border);
+  display: flex; gap: 10px; justify-content: flex-end; flex-shrink: 0;
+}
+
+/* EDIT MODAL */
+.edit-modal {
+  background: var(--dark2); border: 1px solid var(--border);
+  border-radius: 24px; max-width: 680px; width: 100%; max-height: 92vh;
+  display: flex; flex-direction: column;
+  animation: modalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+}
+.modal-hdr {
+  padding: 22px 26px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+}
+.modal-hdr h2 { font-size: 1.15rem; font-weight: 700; }
+.modal-x {
+  background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+  color: var(--muted); font-size: 1.1rem; cursor: pointer;
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; transition: 0.15s;
+}
+.modal-x:hover { background: rgba(255,107,107,0.15); color: var(--c2); }
+.modal-body { padding: 24px 26px; overflow-y: auto; flex: 1; }
+.modal-foot {
+  padding: 16px 26px; border-top: 1px solid var(--border);
+  display: flex; gap: 10px; justify-content: flex-end; flex-shrink: 0;
+}
+
+/* FORM */
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fg { display: flex; flex-direction: column; gap: 6px; }
+.fg.full { grid-column: 1/-1; }
+.fg label {
+  font-size: 0.72rem; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.07em;
+}
+.fc {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+  color: var(--text); font-family: var(--font); font-size: 0.9rem;
+  outline: none; width: 100%; transition: 0.2s;
+}
+.fc:focus { border-color: rgba(108,58,255,0.5); background: rgba(108,58,255,0.06); }
+.fc::placeholder { color: rgba(240,238,255,0.25); }
+textarea.fc { resize: vertical; min-height: 90px; }
+
+.img-area {
+  border: 2px dashed rgba(108,58,255,0.25); border-radius: 14px;
+  padding: 24px 20px; text-align: center; cursor: pointer; transition: 0.2s;
+  background: rgba(108,58,255,0.04);
+}
+.img-area:hover { border-color: rgba(108,58,255,0.5); background: rgba(108,58,255,0.08); }
+.img-area img { max-height: 130px; max-width: 100%; border-radius: 10px; display: none; margin: 0 auto; }
+.img-hint { color: var(--muted); font-size: 0.85rem; }
+.img-hint .ico { font-size: 2.2rem; display: block; margin-bottom: 8px; opacity: 0.5; }
+
+/* SMALL MODAL */
+.sm-modal {
+  background: var(--dark2); border: 1px solid var(--border);
+  border-radius: 20px; max-width: 400px; width: 100%;
+  animation: modalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+}
+
+/* ADMIN PANEL SIDEBAR */
+.admin-panel {
+  display: none; position: fixed; right: 0; top: 0; bottom: 0; z-index: 300;
+  width: 72px;
+  background: rgba(13,13,20,0.9); backdrop-filter: blur(20px);
+  border-left: 1px solid var(--border);
+  flex-direction: column; align-items: center; padding: 80px 0 24px;
+  gap: 12px;
+}
+.admin-mode .admin-panel { display: flex; }
+.admin-fab {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; cursor: pointer; transition: 0.2s; border: none;
+  font-family: var(--font);
+}
+.fab-add { background: var(--grad); box-shadow: 0 4px 16px rgba(108,58,255,0.4); color: #fff; }
+.fab-add:hover { transform: scale(1.1); }
+.fab-export { background: rgba(78,205,196,0.15); border: 1px solid rgba(78,205,196,0.25); color: var(--c4); }
+.fab-export:hover { background: rgba(78,205,196,0.25); }
+.fab-cat { background: rgba(255,211,61,0.12); border: 1px solid rgba(255,211,61,0.2); color: var(--c3); }
+.fab-cat:hover { background: rgba(255,211,61,0.2); }
+.fab-import { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted); position: relative; }
+.fab-import:hover { background: rgba(255,255,255,0.1); }
+.fab-import input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.fab-tip {
+  position: absolute; right: calc(100% + 10px);
+  background: var(--dark3); border: 1px solid var(--border);
+  color: var(--text); padding: 5px 10px; border-radius: 8px;
+  font-size: 0.78rem; white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: 0.15s;
+}
+.admin-fab:hover .fab-tip { opacity: 1; }
+.admin-mode .catalog-section,
+.admin-mode .filter-section { padding-right: calc(24px + 72px); }
+
+/* TOAST */
+.toasts { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 999; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.toast {
+  background: rgba(26,26,46,0.95); border: 1px solid var(--border);
+  color: var(--text); padding: 12px 22px;
+  border-radius: 20px; font-size: 0.88rem; font-weight: 500;
+  animation: toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5); pointer-events: none;
+  backdrop-filter: blur(12px);
+}
+@keyframes toastIn { from { opacity:0; transform: translateY(12px) scale(0.9); } to { opacity:1; transform:none; } }
+.toast.ok { border-color: rgba(78,205,196,0.35); }
+.toast.err { border-color: rgba(255,107,107,0.35); }
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .hero { padding: 40px 16px 28px; }
+  .topbar { padding: 0 16px; }
+  .detail-top { flex-direction: column; }
+  .detail-img-side { width: 100%; height: 220px; padding: 20px; }
+  .fgrid { grid-template-columns: 1fr; }
+  .fg.full { grid-column: 1; }
+  .admin-panel { width: 56px; }
+  .admin-mode .catalog-section, .admin-mode .filter-section { padding-right: calc(16px + 56px); }
+  .stats-bar { margin: 0 16px 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-icon">🔪</div>
+    <div>
+      <div class="logo-text">Polské Zboží</div>
+      <div class="logo-sub">Firemní katalog</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="adminPill" class="admin-pill" style="display:none">⚙ Admin režim</span>
+    <button class="btn btn-glass btn-sm" onclick="toggleAdmin()" id="adminBtn">🔑 Admin</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL (sidebar) -->
+<div class="admin-panel">
+  <button class="admin-fab fab-add" onclick="openAdd()" title="Přidat produkt">
+    <span class="fab-tip">Přidat produkt</span>
+    ➕
+  </button>
+  <button class="admin-fab fab-cat" onclick="openAddCat()">
+    <span class="fab-tip">Nová kategorie</span>
+    🏷
+  </button>
+  <button class="admin-fab fab-export" onclick="exportData()">
+    <span class="fab-tip">Exportovat JSON</span>
+    💾
+  </button>
+  <button class="admin-fab fab-import">
+    <input type="file" accept=".json" onchange="importData(event)">
+    <span class="fab-tip">Importovat JSON</span>
+    📂
+  </button>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">✦ Firemní katalog ✦</div>
+  <h2>Vítejte v katalogu<br><em>Polského zboží</em></h2>
+  <p>Procházejte naši kolekci produktů, filtrujte podle kategorie a vyhledávejte.</p>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar" id="statsBar">
+  <div class="stat-item"><div class="stat-num" id="statTotal">0</div><div class="stat-label">Produktů</div></div>
+  <div class="stat-item"><div class="stat-num" id="statCats">0</div><div class="stat-label">Kategorií</div></div>
+  <div class="stat-item"><div class="stat-num" id="statPhotos">0</div><div class="stat-label">S fotkou</div></div>
+</div>
+
+<!-- FILTERS -->
+<div class="filter-section">
+  <div class="filter-bar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-box" type="text" placeholder="Hledat produkt, kód..." id="searchBox" oninput="render()">
+    </div>
+    <div class="cats-wrap" id="catBtns"></div>
+    <select class="sort-select" id="sortSel" onchange="render()">
+      <option value="default">Výchozí pořadí</option>
+      <option value="name">Název A–Z</option>
+      <option value="price-asc">Cena ↑</option>
+      <option value="price-desc">Cena ↓</option>
+      <option value="newest">Nejnovější</option>
+    </select>
+  </div>
+</div>
+
+<!-- GRID -->
+<div class="catalog-section">
+  <div class="products-grid" id="grid"></div>
+  <div class="empty-state" id="empty" style="display:none">
+    <span class="ico">🔍</span>
+    <p>Žádný produkt nenalezen</p>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="overlay" id="detailOv">
+  <div class="detail-modal">
+    <div class="detail-top">
+      <div class="detail-img-side" id="dImg"></div>
+      <div class="detail-info">
+        <span class="detail-cat-badge" id="dCat"></span>
+        <div class="detail-name" id="dName"></div>
+        <div class="detail-code" id="dCode"></div>
+        <div class="detail-price-wrap"><div class="detail-price" id="dPrice"></div></div>
+        <div class="detail-note" id="dNote"></div>
+        <div class="detail-divider"></div>
+        <div class="detail-desc" id="dDesc"></div>
+      </div>
+    </div>
+    <div class="detail-footer">
+      <button class="btn btn-glass" onclick="close1()">Zavřít</button>
+      <button class="btn btn-grad" id="dEditBtn" onclick="editFromDetail()" style="display:none">✏️ Upravit</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT/ADD MODAL -->
+<div class="overlay" id="editOv">
+  <div class="edit-modal">
+    <div class="modal-hdr">
+      <h2 id="editTitle">Přidat produkt</h2>
+      <button class="modal-x" onclick="close2()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fgrid">
+        <div class="fg"><label>Název *</label><input class="fc" id="fName" placeholder="N002C"></div>
+        <div class="fg"><label>Kód / Rozměr</label><input class="fc" id="fCode" placeholder="16,3 CM"></div>
+        <div class="fg">
+          <label>Kategorie</label>
+          <input class="fc" id="fCat" placeholder="Nože" list="catDL">
+          <datalist id="catDL"></datalist>
+        </div>
+        <div class="fg"><label>Cena (Kč)</label><input class="fc" id="fPrice" type="number" min="0" placeholder="0 = na dotaz"></div>
+        <div class="fg"><label>Poznámka (zl.)</label><input class="fc" id="fNote" placeholder="14 zl."></div>
+        <div class="fg"><label>Skladem (ks)</label><input class="fc" id="fStock" type="number" min="0" placeholder="—"></div>
+        <div class="fg full"><label>Popis</label><textarea class="fc" id="fDesc" placeholder="Detailní popis produktu..."></textarea></div>
+        <div class="fg full">
+          <label>Fotografie</label>
+          <div class="img-area" onclick="document.getElementById('fImg').click()">
+            <input type="file" id="fImg" accept="image/*" style="display:none" onchange="prevImg(event)">
+            <img id="imgPrev">
+            <div class="img-hint" id="imgHint">
+              <span class="ico">🖼️</span>Klikni pro výběr fotografie
+            </div>
+          </div>
+          <button class="btn btn-glass btn-sm" style="margin-top:8px" onclick="clearImg()">🗑 Odebrat foto</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-glass" onclick="close2()">Zrušit</button>
+      <button class="btn btn-grad" onclick="saveProd()">💾 Uložit produkt</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="overlay" id="delOv">
+  <div class="sm-modal">
+    <div class="modal-hdr"><h2>🗑 Smazat produkt?</h2><button class="modal-x" onclick="close3()">✕</button></div>
+    <div style="padding:20px 26px"><p style="color:var(--muted);line-height:1.6">Opravdu smazat <strong id="delName" style="color:var(--text)"></strong>?<br>Tato akce je nevratná.</p></div>
+    <div class="modal-foot"><button class="btn btn-glass" onclick="close3()">Zrušit</button><button class="btn btn-danger" onclick="doDelete()">🗑 Smazat</button></div>
+  </div>
+</div>
+
+<!-- ADD CATEGORY MODAL -->
+<div class="overlay" id="catOv">
+  <div class="sm-modal">
+    <div class="modal-hdr"><h2>🏷 Nová kategorie</h2><button class="modal-x" onclick="close4()">✕</button></div>
+    <div style="padding:20px 26px"><div class="fg"><label>Název kategorie</label><input class="fc" id="newCat" placeholder="např. Peněženky"></div></div>
+    <div class="modal-foot"><button class="btn btn-glass" onclick="close4()">Zrušit</button><button class="btn btn-grad" onclick="addCat()">Přidat</button></div>
+  </div>
+</div>
+
+<!-- ADMIN PASSWORD MODAL -->
+<div class="overlay" id="pwOv">
+  <div class="sm-modal">
+    <div class="modal-hdr"><h2>🔑 Admin přihlášení</h2><button class="modal-x" onclick="close5()">✕</button></div>
+    <div style="padding:20px 26px">
+      <div class="fg"><label>Heslo</label><input class="fc" id="pwInput" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPw()"></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-glass" onclick="close5()">Zrušit</button><button class="btn btn-grad" onclick="checkPw()">Přihlásit</button></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+// ===== DATA =====
+let catalog = { products: [], categories: [], settings: {} };
+let adminMode = false;
+let editId = null, delId = null, detId = null;
+let activeCat = '';
+const ADMIN_PW = 'admin123'; // Změň si heslo zde
+
+// ===== INIT =====
+window.onload = () => {
+  const saved = localStorage.getItem('katalog_pro');
+  if (saved) {
+    try { catalog = JSON.parse(saved); } catch(e) {}
+  }
+  render();
+  if (catalog.products.length > 0) toast('✨ Načteno ' + catalog.products.length + ' produktů', 'ok');
+};
+
+function save() {
+  catalog.categories = [...new Set(catalog.products.map(p => p.category).filter(Boolean))];
+  localStorage.setItem('katalog_pro', JSON.stringify(catalog));
+}
+
+function render() {
+  renderStats();
+  renderCats();
+  renderGrid();
+  renderDL();
+}
+
+// ===== STATS =====
+function renderStats() {
+  const p = catalog.products;
+  document.getElementById('statTotal').textContent = p.length;
+  document.getElementById('statCats').textContent = [...new Set(p.map(x => x.category).filter(Boolean))].length;
+  document.getElementById('statPhotos').textContent = p.filter(x => x.imageData).length;
+}
+
+// ===== ADMIN =====
+function toggleAdmin() {
+  if (adminMode) {
+    adminMode = false;
+    document.body.classList.remove('admin-mode');
+    document.getElementById('adminPill').style.display = 'none';
+    document.getElementById('adminBtn').textContent = '🔑 Admin';
+    document.getElementById('dEditBtn').style.display = 'none';
+    render();
+    toast('Admin režim vypnut', 'ok');
+  } else {
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwOv').classList.add('open');
+    setTimeout(() => document.getElementById('pwInput').focus(), 100);
+  }
+}
+
+function checkPw() {
+  const pw = document.getElementById('pwInput').value;
+  if (pw === ADMIN_PW) {
+    adminMode = true;
+    document.body.classList.add('admin-mode');
+    document.getElementById('adminPill').style.display = '';
+    document.getElementById('adminBtn').textContent = '🔒 Vypnout';
+    close5();
+    render();
+    toast('✅ Admin přihlášen', 'ok');
+  } else {
+    document.getElementById('pwInput').style.borderColor = 'rgba(255,107,107,0.6)';
+    toast('❌ Špatné heslo', 'err');
+  }
+}
+
+// ===== CATEGORIES =====
+function renderCats() {
+  const cats = [...new Set(catalog.products.map(p => p.category).filter(Boolean))];
+  let html = `<button class="cat-btn ${activeCat===''?'active':''}" onclick="setCat('')">Vše (${catalog.products.length})</button>`;
+  cats.forEach(c => {
+    const cnt = catalog.products.filter(p => p.category === c).length;
+    html += `<button class="cat-btn ${activeCat===c?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)} (${cnt})</button>`;
+  });
+  document.getElementById('catBtns').innerHTML = html;
+}
+
+function setCat(c) { activeCat = c; render(); }
+
+function renderDL() {
+  const cats = [...new Set(catalog.products.map(p => p.category).filter(Boolean))];
+  document.getElementById('catDL').innerHTML = cats.map(c => `<option value="${esc(c)}">`).join('');
+}
+
+// ===== GRID =====
+function renderGrid() {
+  const search = (document.getElementById('searchBox').value || '').toLowerCase();
+  const sort = document.getElementById('sortSel').value;
+
+  let list = catalog.products.filter(p => {
+    const ms = !search || (p.name||'').toLowerCase().includes(search) || (p.code||'').toLowerCase().includes(search) || (p.description||'').toLowerCase().includes(search) || (p.note||'').toLowerCase().includes(search);
+    const mc = !activeCat || p.category === activeCat;
+    return ms && mc;
+  });
+
+  if (sort === 'name') list.sort((a,b) => (a.name||'').localeCompare(b.name||''));
+  else if (sort === 'price-asc') list.sort((a,b) => (a.price||0) - (b.price||0));
+  else if (sort === 'price-desc') list.sort((a,b) => (b.price||0) - (a.price||0));
+  else if (sort === 'newest') list.sort((a,b) => new Date(b.addedAt||0) - new Date(a.addedAt||0));
+
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+
+  grid.innerHTML = list.map((p, i) => {
+    const img = p.imageData
+      ? `<img src="${p.imageData}" alt="${esc(p.name)}" loading="lazy">`
+      : `<div class="no-img">📦</div>`;
+    const price = p.price && p.price > 0 ? p.price + ' Kč' : 'Na dotaz';
+    const isNew = p.addedAt && (Date.now() - new Date(p.addedAt)) < 7 * 24 * 60 * 60 * 1000;
+    const adminBtns = `<div class="card-admin-btns">
+      <button class="btn btn-glass btn-icon" onclick="event.stopPropagation();openEdit('${p.id}')" title="Upravit">✏️</button>
+      <button class="btn btn-danger btn-icon" onclick="event.stopPropagation();openDel('${p.id}')" title="Smazat">🗑</button>
+    </div>`;
+    return `<div class="product-card" onclick="openDetail('${p.id}')" style="animation-delay:${Math.min(i*0.04,0.4)}s">
+      <div class="card-glow"></div>
+      ${p.category ? `<div class="card-cat">${esc(p.category)}</div>` : ''}
+      ${isNew ? '<div class="card-badge-new">Nové</div>' : ''}
+      ${adminBtns}
+      <div class="card-img-wrap">${img}</div>
+      <div class="card-body">
+        <div class="card-name">${esc(p.name||'—')}</div>
+        <div class="card-code">${esc(p.code||'')}</div>
+        <div class="card-footer">
+          <div class="card-price">${price}</div>
+          ${p.note ? `<div class="card-note">🏷 ${esc(p.note)}</div>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== DETAIL =====
+function openDetail(id) {
+  const p = catalog.products.find(x => x.id === id);
+  if (!p) return;
+  detId = id;
+  document.getElementById('dImg').innerHTML = p.imageData
+    ? `<img src="${p.imageData}" alt="${esc(p.name)}">`
+    : `<div class="detail-no-img">📦</div>`;
+  document.getElementById('dCat').textContent = p.category || '';
+  document.getElementById('dName').textContent = p.name || '—';
+  document.getElementById('dCode').textContent = p.code ? 'Kód: ' + p.code : '';
+  document.getElementById('dPrice').textContent = p.price && p.price > 0 ? p.price + ' Kč' : 'Cena na dotaz';
+  document.getElementById('dNote').textContent = p.note ? '🏷 ' + p.note : '';
+  document.getElementById('dDesc').textContent = p.description || '';
+  document.getElementById('dEditBtn').style.display = adminMode ? '' : 'none';
+  document.getElementById('detailOv').classList.add('open');
+}
+
+function close1() { document.getElementById('detailOv').classList.remove('open'); }
+function editFromDetail() { close1(); openEdit(detId); }
+
+// ===== ADD / EDIT =====
+function openAdd() {
+  editId = null;
+  document.getElementById('editTitle').textContent = '➕ Přidat produkt';
+  clearForm();
+  document.getElementById('editOv').classList.add('open');
+}
+
+function openEdit(id) {
+  const p = catalog.products.find(x => x.id === id);
+  if (!p) return;
+  editId = id;
+  document.getElementById('editTitle').textContent = '✏️ Upravit produkt';
+  document.getElementById('fName').value = p.name || '';
+  document.getElementById('fCode').value = p.code || '';
+  document.getElementById('fCat').value = p.category || '';
+  document.getElementById('fPrice').value = p.price || '';
+  document.getElementById('fNote').value = p.note || '';
+  document.getElementById('fStock').value = p.stock != null ? p.stock : '';
+  document.getElementById('fDesc').value = p.description || '';
+  const prev = document.getElementById('imgPrev');
+  if (p.imageData) { prev.src = p.imageData; prev.style.display = 'block'; document.getElementById('imgHint').style.display = 'none'; }
+  else { prev.style.display = 'none'; document.getElementById('imgHint').style.display = 'block'; }
+  document.getElementById('editOv').classList.add('open');
+}
+
+function close2() { document.getElementById('editOv').classList.remove('open'); }
+
+function clearForm() {
+  ['fName','fCode','fCat','fPrice','fNote','fStock','fDesc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('imgPrev').style.display = 'none';
+  document.getElementById('imgHint').style.display = 'block';
+  document.getElementById('fImg').value = '';
+}
+
+function prevImg(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const MAX = 900;
+      let w = img.width, h = img.height;
+      if (w > MAX || h > MAX) { if (w > h) { h = Math.round(h*MAX/w); w = MAX; } else { w = Math.round(w*MAX/h); h = MAX; } }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const d = canvas.toDataURL('image/jpeg', 0.85);
+      document.getElementById('imgPrev').src = d;
+      document.getElementById('imgPrev').style.display = 'block';
+      document.getElementById('imgHint').style.display = 'none';
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearImg() {
+  document.getElementById('imgPrev').src = '';
+  document.getElementById('imgPrev').style.display = 'none';
+  document.getElementById('imgHint').style.display = 'block';
+  document.getElementById('fImg').value = '';
+}
+
+function saveProd() {
+  const name = document.getElementById('fName').value.trim();
+  if (!name) { toast('⚠️ Zadej název produktu!', 'err'); return; }
+  const prev = document.getElementById('imgPrev');
+  const newImg = prev.src && prev.src.startsWith('data:') ? prev.src : null;
+  const oldImg = editId ? (catalog.products.find(p => p.id === editId)?.imageData || null) : null;
+  const sv = document.getElementById('fStock').value;
+  const prod = {
+    name, code: document.getElementById('fCode').value.trim(),
+    category: document.getElementById('fCat').value.trim(),
+    price: parseFloat(document.getElementById('fPrice').value) || null,
+    note: document.getElementById('fNote').value.trim(),
+    stock: sv !== '' ? parseInt(sv) : null,
+    description: document.getElementById('fDesc').value.trim(),
+    imageData: newImg !== null ? newImg : oldImg,
+  };
+  if (editId) {
+    const idx = catalog.products.findIndex(p => p.id === editId);
+    if (idx !== -1) catalog.products[idx] = { ...catalog.products[idx], ...prod };
+    toast('✅ Produkt upraven', 'ok');
+  } else {
+    prod.id = 'p' + Date.now(); prod.addedAt = new Date().toISOString();
+    catalog.products.unshift(prod);
+    toast('✅ Produkt přidán', 'ok');
+  }
+  save(); render(); close2();
+}
+
+// ===== DELETE =====
+function openDel(id) {
+  delId = id;
+  const p = catalog.products.find(x => x.id === id);
+  document.getElementById('delName').textContent = p?.name || id;
+  document.getElementById('delOv').classList.add('open');
+}
+function close3() { document.getElementById('delOv').classList.remove('open'); delId = null; }
+function doDelete() {
+  catalog.products = catalog.products.filter(p => p.id !== delId);
+  save(); render(); close3();
+  toast('🗑 Produkt smazán', 'ok');
+}
+
+// ===== CATEGORY =====
+function openAddCat() { document.getElementById('newCat').value = ''; document.getElementById('catOv').classList.add('open'); }
+function close4() { document.getElementById('catOv').classList.remove('open'); }
+function addCat() {
+  const n = document.getElementById('newCat').value.trim();
+  if (!n) return;
+  if (!catalog.categories.includes(n)) { catalog.categories.push(n); save(); render(); toast('✅ Kategorie přidána: ' + n, 'ok'); }
+  close4();
+}
+
+// ===== CLOSE PW =====
+function close5() { document.getElementById('pwOv').classList.remove('open'); }
+
+// ===== IMPORT / EXPORT =====
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (!parsed.products) throw new Error('Neplatný soubor');
+      catalog = parsed; activeCat = '';
+      save(); render();
+      toast('✅ Načteno ' + catalog.products.length + ' produktů', 'ok');
+    } catch(err) { toast('❌ Chyba: ' + err.message, 'err'); }
+  };
+  reader.readAsText(file);
+}
+
+function exportData() {
+  save();
+  const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'katalog-' + new Date().toISOString().slice(0,10) + '.json'; a.click();
+  URL.revokeObjectURL(url);
+  toast('💾 Exportováno', 'ok');
+}
+
+// ===== TOAST =====
+function toast(msg, type) {
+  const c = document.getElementById('toasts');
+  const t = document.createElement('div');
+  t.className = 'toast ' + (type||'ok'); t.textContent = msg;
+  c.appendChild(t); setTimeout(() => t.remove(), 3000);
+}
+
+// ===== HELPERS =====
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+['detailOv','editOv','delOv','catOv','pwOv'].forEach(id => {
+  document.getElementById(id).addEventListener('click', e => {
+    if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
